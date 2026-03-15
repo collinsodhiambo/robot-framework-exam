@@ -1,0 +1,74 @@
+{
+	"info": {
+		"name": "Collins - Waste Management API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Register User",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Extract Token and ID\", function () {",
+							"    var jsonData = pm.response.json();",
+							"    // Based on your previous error, the data is inside 'userdetails'",
+							"    var user = jsonData.userdetails[0];",
+							"    pm.expect(user).to.have.property('id');",
+							"    // Save the email for the next login test",
+							"    pm.collectionVariables.set(\"active_email\", user.email);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"fname\": \"Jackson\",\n    \"lname\": \"Chacha\",\n    \"email\": \"collins_test_{{$randomInt}}@gmail.com\",\n    \"password\": \"Are!!764\",\n    \"phone\": \"0712345678\",\n    \"usertype\": \"admin\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://jewapropertypro.com/infinity/jewaapp/api/wasteadminregister"
+				}
+			}
+		},
+		{
+			"name": "Login User",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"email\": \"{{active_email}}\",\n    \"password\": \"Are!!764\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://jewapropertypro.com/infinity/jewaapp/api/wasteadminlogin"
+				}
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "active_email",
+			"value": ""
+		}
+	]
+}
